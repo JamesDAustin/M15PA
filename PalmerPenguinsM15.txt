@@ -1,0 +1,59 @@
+Module 15 Lab and Programming Assignment: AI-Assisted Python Debugging
+Name: James Austin
+Date: December 13, 2026
+
+PART 2: AI PROMPT
+
+Act as a Python programming tutor. I am a beginning Python programmer working with penguin species counts. Please identify the two logic errors in the program below. The program should calculate the total number of penguins as 342, identify Adelie as the species with the largest population, and calculate that species' percentage of the total. Please briefly explain each error and provide the corrected Python statements.
+
+Starter code:
+
+species = ["Adelie", "Chinstrap", "Gentoo"]
+counts = [151, 68, 123]
+
+print("Palmer Penguins Analysis")
+print()
+
+# Calculate the total number of penguins
+total = counts[0] + counts[1]
+
+# Find the species with the largest count
+largest_index = counts.index(min(counts))
+largest_species = species[largest_index]
+largest_count = counts[largest_index]
+
+# Calculate the percentage of the largest species
+percentage = largest_count / total * 100
+
+# Display the results
+print("Total penguins:", total)
+print("Largest species:", largest_species)
+print("Largest count:", largest_count)
+print(f"Percentage of total: {percentage:.2f}%")
+
+
+PART 3: AI RESPONSE
+
+There are two logic errors:
+
+1. The total calculation only adds the first two values in the counts list. It leaves out the Gentoo count. Add all three values:
+total = counts[0] + counts[1] + counts[2]
+
+2. The program uses min(counts), which finds the smallest count, rather than the largest count. Use max(counts):
+largest_index = counts.index(max(counts))
+
+With these corrections, the total is 342, Adelie is the largest species with 151 penguins, and its percentage of the total is 44.15%.
+
+PART 4: EVALUATE THE AI RESPONSE
+
+1. Did the AI correctly identify both logic errors? Explain briefly.
+
+Yes, the AI found both errors. The first mistake was that the program wasn't adding all three penguin counts together. The second mistake was using min() instead of max() to find the species with the highest population.
+
+2. Why is it important to verify AI-generated code instead of assuming that its suggestions are correct?
+
+It's important because AI isn't always right. Even if the code looks correct, it could still give you the wrong results. Running the program and checking the output helps make sure everything is working the way it's supposed to.
+
+3. What is one potential risk of using AI-generated programming solutions without reviewing them?
+
+One risk is getting incorrect results and not even realizing it. If you just trust everything AI gives you without checking it, you could end up using bad information or making decisions based on something that's wrong.
